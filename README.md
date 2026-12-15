@@ -19,7 +19,7 @@ Acknowledged Contributors:
 - [Stigstille](https://github.com/Stigstille)
 - [winnpixie](https://github.com/winnpixie)
 - [BF-GO](https://github.com/BF-GO)
-- [LunarKitty](https://github.com/LunarKitty)
+- [LunarKittyy](https://github.com/LunarKittyy)
 
 ## Build Instructions
 
