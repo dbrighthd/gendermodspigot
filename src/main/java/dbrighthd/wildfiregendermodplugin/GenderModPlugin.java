@@ -83,8 +83,13 @@ public final class GenderModPlugin extends JavaPlugin {
         getServer().getMessenger().registerOutgoingPluginChannel(this, ModConstants.FORGE);
 
         if (networkManager.supportsHello()) {
-            getServer().getMessenger().registerIncomingPluginChannel(this, ModConstants.SERVERBOUND_HELLO, payloadListener);
-            getServer().getMessenger().registerOutgoingPluginChannel(this, ModConstants.CLIENTBOUND_HELLO);
+            getServer().getMessenger().registerIncomingPluginChannel(
+                    this, networkManager.serverboundHelloChannel(), payloadListener);
+            getServer().getMessenger().registerOutgoingPluginChannel(this, networkManager.clientboundHelloChannel());
+        }
+        if (networkManager.supportsConfigurationHello()) {
+            getServer().getMessenger().registerIncomingPluginChannel(this, ModConstants.SERVERBOUND_SYNC, payloadListener);
+            getServer().getMessenger().registerOutgoingPluginChannel(this, ModConstants.CLIENTBOUND_SYNC);
         }
     }
 }

@@ -1,9 +1,10 @@
-# Plugin for Wildfire's Female Gender Mod
+# Paper Plugin for Wildfire's Female Gender Mod
 
 Download from Modrinth: https://modrinth.com/plugin/female-gender-spigot
 
 This plugin allows players using [Wildfire's Female Gender Mod](https://modrinth.com/mod/female-gender) to sync when
-playing on a Spigot server. This was made by me as a member of the community and is NOT affiliated with the Wildfire's
+playing on a Paper 26.4 server. Spigot does not expose the configuration-phase connection API required by protocol 6.
+This was made by me as a member of the community and is NOT affiliated with the Wildfire's
 Female Gender Mod.
 
 Wildfire's Female Gender Mod is still required on the client to access its features, all this does is sync
@@ -34,12 +35,13 @@ Acknowledged Contributors:
 
 `protocol` (Which packet format to use)
 
-| Protocol |      Mod      |
-|:--------:|:-------------:|
-|    2     | 2.8.1 - 3.0.1 |
-|    3     | 3.1.0 - 4.0.0 |
-|    4     | 4.0.1 - 4.3.4 |
-|    5     | 5.0.0-beta.4  |
+| Protocol |             Mod             |
+|:--------:|:---------------------------:|
+|    2     |        2.8.1 - 3.0.1        |
+|    3     |        3.1.0 - 4.0.0        |
+|    4     |        4.0.1 - 4.3.4        |
+|    5     | 5.0.0-beta.2 - 5.0.0-beta.4 |
+|    6     |        5.0.0-beta.5+        |
 
 Setting this value to -1 will try using the newest known protocol, so you won't need to change it manually
 each time you update the mod and plugin.

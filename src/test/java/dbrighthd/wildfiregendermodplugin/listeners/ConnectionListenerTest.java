@@ -3,9 +3,12 @@ package dbrighthd.wildfiregendermodplugin.listeners;
 import dbrighthd.wildfiregendermodplugin.GenderModPlugin;
 import dbrighthd.wildfiregendermodplugin.logging.CustomPluginLogger;
 import dbrighthd.wildfiregendermodplugin.networking.InboundPacketGuard;
+import dbrighthd.wildfiregendermodplugin.networking.NetworkManager;
 import dbrighthd.wildfiregendermodplugin.networking.ProtocolTest;
 import dbrighthd.wildfiregendermodplugin.networking.SyncStateCoordinator;
 import dbrighthd.wildfiregendermodplugin.wildfire.UserManager;
+import io.papermc.paper.connection.PlayerConfigurationConnection;
+import io.papermc.paper.event.connection.configuration.AsyncPlayerConnectionConfigureEvent;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.junit.jupiter.api.Test;
@@ -18,6 +21,20 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 class ConnectionListenerTest {
+    @Test
+    void sendsConfigurationHelloAfterPaperConfiguration() {
+        GenderModPlugin plugin = mock(GenderModPlugin.class);
+        NetworkManager networkManager = mock(NetworkManager.class);
+        PlayerConfigurationConnection connection = mock(PlayerConfigurationConnection.class);
+        AsyncPlayerConnectionConfigureEvent event = mock(AsyncPlayerConnectionConfigureEvent.class);
+        when(plugin.getNetworkManager()).thenReturn(networkManager);
+        when(event.getConnection()).thenReturn(connection);
+
+        new ConnectionListener(plugin).onPlayerConfigure(event);
+
+        verify(networkManager).sendConfigurationHello(connection);
+    }
+
     @Test
     void quitClearsProfileNegotiationAndRateLimitState() {
         GenderModPlugin plugin = mock(GenderModPlugin.class);
