@@ -1,6 +1,6 @@
 # Plugin for Wildfire's Female Gender Mod
 
-Download from Modrinth: https://modrinth.com/plugin/female-gender-spigot
+Download from Modrinth: https://modrinth.com/plugin/female-gender-mod-plugin
 
 This plugin allows players using [Wildfire's Female Gender Mod](https://modrinth.com/mod/female-gender) to sync when
 playing on a Spigot server. This was made by me as a member of the community and is NOT affiliated with the Wildfire's
@@ -18,8 +18,8 @@ Acknowledged Contributors:
 
 - [Stigstille](https://github.com/Stigstille)
 - [winnpixie](https://github.com/winnpixie)
-- [BF-GO](https://github.com/BF-GO)
 - [LunarKittyy](https://github.com/LunarKittyy)
+- [BF-GO](https://github.com/BF-GO)
 
 ## Build Instructions
 
@@ -34,12 +34,12 @@ Acknowledged Contributors:
 
 `protocol` (Which packet format to use)
 
-| Protocol |      Mod      |
-|:--------:|:-------------:|
-|    2     | 2.8.1 - 3.0.1 |
-|    3     | 3.1.0 - 4.0.0 |
-|    4     | 4.0.1 - 4.3.4 |
-|    5     | 5.0.0-beta.4  |
+| Protocol |             Mod             |
+|:--------:|:---------------------------:|
+|    2     |        2.8.1 - 3.0.1        |
+|    3     |        3.1.0 - 4.0.0        |
+|    4     |        4.0.1 - 4.3.4        |
+|    5     | 5.0.0-beta.2 - 5.0.0-beta.4 |
 
 Setting this value to -1 will try using the newest known protocol, so you won't need to change it manually
 each time you update the mod and plugin.
