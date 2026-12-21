@@ -36,6 +36,14 @@ public interface ModSyncPacket {
      */
     ModUser read(CraftInputStream input) throws IOException;
 
+    /**
+     * Decodes data from a {@link CraftInputStream} to create a {@link ModUser} with the sender's UUID.
+     *
+     * @param input    The input stream to read data from.
+     * @param senderId The UUID of the sender.
+     * @return the {@link ModUser} value read.
+     * @throws IOException if an I/O error occurs in the supplied {@link CraftInputStream}
+     */
     default ModUser read(CraftInputStream input, UUID senderId) throws IOException {
         return read(input);
     }

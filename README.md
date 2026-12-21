@@ -3,7 +3,7 @@
 Download from Modrinth: https://modrinth.com/plugin/female-gender-spigot
 
 This plugin allows players using [Wildfire's Female Gender Mod](https://modrinth.com/mod/female-gender) to sync when
-playing on a Paper 26.4 server. Spigot does not expose the configuration-phase connection API required by protocol 6.
+playing on a Paper 1.21.8+ server. Spigot does not expose the configuration-phase connection API required by protocol 6.
 This was made by me as a member of the community and is NOT affiliated with the Wildfire's
 Female Gender Mod.
 
