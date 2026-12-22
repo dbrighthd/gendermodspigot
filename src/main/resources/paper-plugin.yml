@@ -1,5 +1,5 @@
 name: Female-Gender-Mod-Plugin
 version: '${project.version}'
 main: dbrighthd.wildfiregendermodplugin.GenderModPlugin
-api-version: '1.21'
+api-version: '1.21.8'
 authors: [ 'dbrighthd', 'Stigstille', 'winnpixie', 'BF-GO' ]

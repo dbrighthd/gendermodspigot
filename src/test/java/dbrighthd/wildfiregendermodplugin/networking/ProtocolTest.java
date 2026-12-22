@@ -7,6 +7,7 @@ import dbrighthd.wildfiregendermodplugin.networking.wildfire.ModSyncPacketV2;
 import dbrighthd.wildfiregendermodplugin.networking.wildfire.ModSyncPacketV3;
 import dbrighthd.wildfiregendermodplugin.networking.wildfire.ModSyncPacketV4;
 import dbrighthd.wildfiregendermodplugin.networking.wildfire.ModSyncPacketV5;
+import dbrighthd.wildfiregendermodplugin.networking.wildfire.ModSyncPacketV6;
 import dbrighthd.wildfiregendermodplugin.wildfire.ModUser;
 import dbrighthd.wildfiregendermodplugin.wildfire.setup.BreastOptions;
 import dbrighthd.wildfiregendermodplugin.wildfire.setup.GenderIdentities;
@@ -84,6 +85,69 @@ public class ProtocolTest {
             assertEquals(original.configuration().uvLayouts().skin().left().getQuads().get(direction),
                     decodedQuads.get(direction));
         }
+    }
+
+    @Test
+    void roundTripsV6WithCompactConfigurationAndEveryUvDirection() throws IOException {
+        ModUser original = testUser(UUID.randomUUID());
+        ModUser decoded = roundTrip(new ModSyncPacketV6(), original);
+
+        assertCoreConfiguration(original, decoded, true);
+        assertEquals(original.configuration().generalOptions().showInArmor(),
+                decoded.configuration().generalOptions().showInArmor());
+        assertEquals(UVDirection.values().length,
+                decoded.configuration().uvLayouts().skin().left().getQuads().size());
+    }
+
+    @Test
+    void writesV6FieldsUsingTheCompactWireOrder() throws IOException {
+        UUID userId = UUID.fromString("00112233-4455-6677-8899-aabbccddeeff");
+        ModUser user = new ModUser(userId, new ModConfiguration(
+                new GeneralOptions(GenderIdentities.OTHER, true, 1.25f, false),
+                new PhysicsOptions(true, false, 0.8f, 0.9f),
+                new BreastOptions(0.75f, -0.1f, 0.2f, 0.3f, false, 0.4f),
+                null));
+
+        assertArrayEquals(HexFormat.of().parseHex(
+                        "00112233445566778899AABBCCDDEEFF" +
+                                "0102" +
+                                "BDCCCCCD3E4CCCCD3E99999A3F4000003ECCCCCD" +
+                                "01003F4CCCCD3F666666" +
+                                "00000000" +
+                                "013FA0000000"),
+                write(new ModSyncPacketV6(), user));
+    }
+
+    @Test
+    void readsV6ServerboundConfigurationUsingConnectionIdentity() throws IOException {
+        ModUser original = testUser(UUID.randomUUID());
+        byte[] clientbound = write(new ModSyncPacketV6(), original);
+        byte[] serverbound = Arrays.copyOfRange(clientbound, 16, clientbound.length);
+        ModUser decoded;
+        try (CraftInputStream input = CraftInputStream.ofBytes(serverbound)) {
+            decoded = new ModSyncPacketV6().read(input, original.userId());
+            assertEquals(0, input.available());
+        }
+
+        assertEquals(original.userId(), decoded.userId());
+        assertCoreConfiguration(original, decoded, true);
+    }
+
+    @Test
+    void compactsMaleV6ConfigurationToOneFalseFlag() throws IOException {
+        ModUser original = new ModUser(UUID.randomUUID(), new ModConfiguration(
+                new GeneralOptions(GenderIdentities.MALE, true, 1.0f, true),
+                new PhysicsOptions(true, true, 0.333f, 0.75f),
+                new BreastOptions(0.6f, 0, 0, 0, true, 0),
+                null));
+        byte[] encoded = write(new ModSyncPacketV6(), original);
+
+        assertArrayEquals(new byte[]{0}, Arrays.copyOfRange(encoded, 16, encoded.length));
+        ModUser decoded;
+        try (CraftInputStream input = CraftInputStream.ofBytes(new byte[]{0})) {
+            decoded = new ModSyncPacketV6().read(input, original.userId());
+        }
+        assertEquals(GenderIdentities.MALE, decoded.configuration().generalOptions().genderIdentity());
     }
 
     @Test
@@ -280,14 +344,15 @@ public class ProtocolTest {
     }
 
     private static ModUser roundTrip(ModSyncPacket packet, ModUser user) throws IOException {
-        byte[] serialized;
+        return read(packet, write(packet, user));
+    }
+
+    private static byte[] write(ModSyncPacket packet, ModUser user) throws IOException {
         try (ByteArrayOutputStream bytes = new ByteArrayOutputStream();
              CraftOutputStream output = new CraftOutputStream(bytes)) {
             packet.write(user, output);
-            serialized = bytes.toByteArray();
+            return bytes.toByteArray();
         }
-
-        return read(packet, serialized);
     }
 
     private static ModUser read(ModSyncPacket packet, byte[] data) throws IOException {
